@@ -12,6 +12,42 @@
     animation: App-logo-spin infinite 20s linear;
   }
 }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+}
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap:10px;
+  border: 1px solid #ccc;
+  padding: 10px 10px 10px 10px;
+  width: 450px;
+  /* height: 300px; */
+}
+
+.auth-links a,
+.auth-links button {
+  margin-left: 12px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+.auth-box
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
 
 .App-header {
   background-color: #282c34;

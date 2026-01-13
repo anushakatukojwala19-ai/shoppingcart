@@ -1,25 +1,75 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Product from "./pages/Product";
+import Header from "./components/Header";
 
-function App() {
+/* Protect routes */
+const PrivateRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  return token ? children : <Navigate to="/login" />;
+};
+
+/* Layout for authenticated pages with Header */
+const PrivateLayout = ({ children }) => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />
+      {children}
+    </>
+  );
+};
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        {/* Default route */}
+        <Route
+          path="/"
+          element={
+            localStorage.getItem("token")
+              ? <Navigate to="/products" />
+              : <Navigate to="/login" />
+          }
+        />
+
+        {/* Public routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Protected routes */}
+        <Route
+          path="/products"
+          element={
+            <PrivateRoute>
+              <PrivateLayout>
+                <Product />
+              </PrivateLayout>
+            </PrivateRoute>
+          }
+        />
+
+        {/* Add more protected pages here */}
+        {/* Example: Admin-only */}
+        {/* 
+        <Route
+          path="/admin"
+          element={
+            <PrivateRoute>
+              <PrivateLayout>
+                <AdminPage />
+              </PrivateLayout>
+            </PrivateRoute>
+          }
+        />
+        */}
+
+        {/* Catch all - redirect unknown routes */}
+        <Route path="*" element={<Navigate to="/" />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
